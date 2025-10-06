@@ -21,9 +21,20 @@ class Ball:
         if self.y <= 0 or self.y + self.height >= self.screen_height:
             self.velocity_y *= -1
 
+    # --- UPDATED METHOD FOR TASK 1 ---
     def check_collision(self, player, ai):
-        if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
-            self.velocity_x *= -1
+        # Check for collision with the player's paddle
+        # Only check if the ball is moving left (velocity_x < 0)
+        if self.velocity_x < 0:
+            if self.rect().colliderect(player.rect()):
+                self.velocity_x *= -1
+
+        # Check for collision with the AI's paddle
+        # Only check if the ball is moving right (velocity_x > 0)
+        if self.velocity_x > 0:
+            if self.rect().colliderect(ai.rect()):
+                self.velocity_x *= -1
+    # ---------------------------------
 
     def reset(self):
         self.x = self.original_x
